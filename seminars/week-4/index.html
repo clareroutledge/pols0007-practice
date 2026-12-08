@@ -1,0 +1,544 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>POLS0007 Week 4 seminar slides</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet"><style>
+html,body{margin:0;height:100%;background:#0f1319;color:#eee;font-family:'Public Sans',Arial,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:#FBFBF8;overflow:hidden}
+.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;display:none}
+.slide.on{display:block}
+.slide .sl{position:relative;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.slide h1,.slide h2,.slide h3,.slide p,.slide ul{margin:0}
+.slide svg{display:block}
+.bld{opacity:0;visibility:hidden;transition:opacity .35s}
+.bld.shown{opacity:1;visibility:visible}
+#bar{position:fixed;left:0;right:0;bottom:0;height:5px;background:#243040;z-index:5}
+#prog{height:100%;width:0;background:#1F6F6B}
+#hud{position:fixed;right:14px;bottom:14px;z-index:6;font-size:15px;color:#cfd5dd;background:rgba(15,19,25,.7);padding:6px 12px;border-radius:8px;opacity:0;transition:opacity .3s}
+body.hud #hud{opacity:1}
+#notes{position:fixed;left:0;right:0;bottom:0;z-index:7;background:#16202c;color:#e8ecf1;font-size:20px;line-height:1.4;padding:16px 24px 22px;display:none;max-height:32vh;overflow:auto;border-top:3px solid #1F6F6B}
+body.shownotes #notes{display:block}
+#help{position:fixed;inset:0;z-index:9;background:rgba(10,13,18,.92);display:none;align-items:center;justify-content:center;font-size:22px;line-height:1.8}
+body.showhelp #help{display:flex}
+#help div{max-width:640px}
+kbd{background:#2a3748;border-radius:5px;padding:2px 8px;font-family:inherit}
+</style><style>#tm,#b-tm,#b-q,#help,#b-help{display:none!important}#hud{opacity:1!important;pointer-events:auto!important}#home{position:fixed;left:10px;top:10px;z-index:99;font:600 13px sans-serif;background:#fff;color:#1B2340;border:1px solid #1B2340;border-radius:6px;padding:5px 9px;text-decoration:none;opacity:.85}</style></head><body>
+<script>window.__raf=function(f,id){var e=document.getElementById(id);if(e&&e.getBoundingClientRect().width>0)requestAnimationFrame(f);else setTimeout(function(){__raf(f,id)},200)};</script>
+<a id="home" href="../">All weeks</a><div id="stage"><div id="canvas"><div class="slide" data-i="2"><section class="sl" id="direction" style="background:#FBFBF8;color:#1F2A37;font-family:'Public Sans', Arial, sans-serif;padding:110px 128px;display:flex;flex-direction:column;gap:20px">
+<h2 style="font-size:64px;font-weight:700;line-height:1.1">Our estimate vs the truth: flatter or steeper?</h2>
+<div style="position:absolute;left:128px;top:215px;width:1664px;height:640px"><svg id="s2" viewBox="0 0 1664 640" width="1664" height="640"></svg><script>(function(){
+function R(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function G(r){var u=0,v=r();while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v)}
+var mean=function(a){return a.reduce(function(p,c){return p+c},0)/a.length},cen=function(a){var m=mean(a);return a.map(function(v){return v-m})},dot=function(a,b){return a.reduce(function(p,c,i){return p+c*b[i]},0)};
+function unit(a){a=cen(a);var s=Math.sqrt(dot(a,a)/a.length);return a.map(function(v){return v/s})}
+function perp(a,bs){a=cen(a);bs.forEach(function(b){var k=dot(a,b)/dot(b,b);a=a.map(function(v,i){return v-k*b[i]})});return unit(a)}
+function D(seed,N,sx,a,b,sy){var r=R(seed),g=function(){return Array.from({length:N},function(){return G(r)})},z=unit(g()),u=perp(g(),[z]),e=perp(g(),[z,u]),f=perp(g(),[z,u,e]),X=z.map(function(v){return 5+sx*v});return{X:X,Y:X.map(function(x,i){return a+b*x+sy*u[i]}),ey:e,ex:f}}
+var uid=0;
+function chart(ox,oy,w,h,c){
+ var l=64,bt=52,t=8,rr=8,pw=w-l-rr,ph=h-t-bt,id='k2_'+(++uid),x0=c.xd[0],x1=c.xd[1],y0=c.yd[0],y1=c.yd[1];
+ function X(v){return ox+l+(Math.max(x0,Math.min(x1,v))-x0)/(x1-x0)*pw}
+ function Y(v){return oy+t+ph-(Math.max(y0,Math.min(y1,v))-y0)/(y1-y0)*ph}
+ var s='<clipPath id="'+id+'"><rect x="'+(ox+l)+'" y="'+(oy+t)+'" width="'+pw+'" height="'+ph+'"/></clipPath>';
+ s+='<line x1="'+(ox+l)+'" x2="'+(ox+l)+'" y1="'+(oy+t)+'" y2="'+(oy+t+ph)+'" stroke="#5B6068" stroke-width="2"/><line x1="'+(ox+l)+'" x2="'+(ox+l+pw)+'" y1="'+(oy+t+ph)+'" y2="'+(oy+t+ph)+'" stroke="#5B6068" stroke-width="2"/><g clip-path="url(#'+id+')">';
+ (c.guides||[]).forEach(function(q){s+=q.x!==undefined?'<line x1="'+X(q.x)+'" x2="'+X(q.x)+'" y1="'+(oy+t)+'" y2="'+(oy+t+ph)+'" stroke="#7A808A" stroke-width="2.5" stroke-dasharray="8 8"/>':'<line x1="'+(ox+l)+'" x2="'+(ox+l+pw)+'" y1="'+Y(q.y)+'" y2="'+Y(q.y)+'" stroke="#7A808A" stroke-width="2.5" stroke-dasharray="8 8"/>'});
+ c.pts.forEach(function(p){if(p.k==1)s+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="'+(c.r||6)+'" fill="none" stroke="#9AA0A8" stroke-width="2"/>'});
+ (c.lines||[]).forEach(function(L){s+='<line x1="'+X(x0)+'" y1="'+Y(L.a+L.b*x0)+'" x2="'+X(x1)+'" y2="'+Y(L.a+L.b*x1)+'" stroke="'+L.c+'" stroke-width="'+(L.w||5)+'"'+(L.d?' stroke-dasharray="12 9"':'')+'/>'});
+ c.pts.forEach(function(p){if(p.k==0)s+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="'+(c.r||6)+'" fill="#3B6FB6" fill-opacity=".85"/>';if(p.k==3)s+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="16" fill="none" stroke="#1F2A37" stroke-width="3.5" stroke-dasharray="6 5"/>';if(p.k==2)s+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="13" fill="#F59E0B" stroke="#1F2A37" stroke-width="3"/>'});
+ s+='</g><text x="'+(ox+l+pw/2)+'" y="'+(oy+h-12)+'" font-size="24" text-anchor="middle" fill="#5B6068">'+(c.xl||'')+'</text><text transform="translate('+(ox+24)+' '+(oy+t+ph/2)+') rotate(-90)" font-size="24" text-anchor="middle" fill="#5B6068">'+(c.yl||'')+'</text>';
+ return s}
+var S=0;function ease(t){return t*t*(3-2*t)}
+function lvl(p){if(p>=0.95)return 0;if(p>=0.75)return 1-ease((p-0.75)/0.2);if(p>=0.45)return 1;if(p>=0.15)return ease((p-0.15)/0.3);return 0}
+var d=D(5,40,1.5,25,3,6),h='',pts=d.X.map(function(x,i){return{x:x,y:d.Y[i],k:0}});
+var T=3;
+function panel(ox,sl,title,col,chips){
+ h+='<text x="'+(ox+400)+'" y="34" font-size="36" font-weight="700" text-anchor="middle" fill="#1F2A37">'+title+'</text>';
+ h+=chart(ox,50,800,350,{xd:[0,10],yd:[15,65],pts:pts,xl:'Talent rating (X)',yl:'Career success (Y)',lines:[{a:25,b:3,c:'#15803D',d:1,w:4},{a:40-5*(T+(sl-T)*S),b:T+(sl-T)*S,c:'#C2410C',w:7}]});
+ chips.forEach(function(t,i){h+='<rect x="'+(ox+40)+'" y="'+(420+i*72)+'" width="760" height="60" rx="14" fill="'+col[0]+'"/><text x="'+(ox+420)+'" y="'+(420+i*72+42)+'" font-size="38" font-weight="700" text-anchor="middle" fill="'+col[1]+'">'+t+'</text>'});
+}
+function frame(){h='';panel(0,1.5,'Estimate is FLATTER than the truth',['#FBE9DD','#7A2E08'],['Effect looks WEAKER','UNDERestimate','Pushed DOWN (towards zero)']);panel(860,4.5,'Estimate is STEEPER than the truth',['#E4EEF9','#1B3F73'],['Effect looks STRONGER','OVERestimate','Pushed UP (away from zero)']);document.getElementById('s2').innerHTML=h}
+var t0=Date.now();function tick(){var p=((Date.now()-t0)/8000)%1;S=lvl(p);frame();__raf(tick,'s2')}tick();
+})();</script></div>
+<p style="position:absolute;left:128px;top:880px;width:1664px;font-size:34px;font-weight:600">Each box in a column means the same thing. <span style="color:#15803D">Green dashed = the truth.</span> <span style="color:#C2410C">Orange = our estimate.</span></p>
+
+</section>
+</div><div class="slide" data-i="3"><section class="sl" id="direction-neg" style="background:#FBFBF8;color:#1F2A37;font-family:'Public Sans', Arial, sans-serif;padding:110px 128px;display:flex;flex-direction:column;gap:20px">
+<h2 style="font-size:64px;font-weight:700;line-height:1.1">When the true effect is negative</h2>
+<div style="position:absolute;left:128px;top:215px;width:1664px;height:680px"><svg id="s3" viewBox="0 0 1664 680" width="1664" height="680"></svg><script>(function(){
+function R(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function G(r){var u=0,v=r();while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v)}
+var mean=function(a){return a.reduce(function(p,c){return p+c},0)/a.length},cen=function(a){var m=mean(a);return a.map(function(v){return v-m})},dot=function(a,b){return a.reduce(function(p,c,i){return p+c*b[i]},0)};
+function unit(a){a=cen(a);var s=Math.sqrt(dot(a,a)/a.length);return a.map(function(v){return v/s})}
+function perp(a,bs){a=cen(a);bs.forEach(function(b){var k=dot(a,b)/dot(b,b);a=a.map(function(v,i){return v-k*b[i]})});return unit(a)}
+function D(seed,N,sx,a,b,sy){var r=R(seed),g=function(){return Array.from({length:N},function(){return G(r)})},z=unit(g()),u=perp(g(),[z]),e=perp(g(),[z,u]),f=perp(g(),[z,u,e]),X=z.map(function(v){return 5+sx*v});return{X:X,Y:X.map(function(x,i){return a+b*x+sy*u[i]}),ey:e,ex:f}}
+var uid=0;
+function chart(ox,oy,w,h,c){
+ var l=64,bt=52,t=8,rr=8,pw=w-l-rr,ph=h-t-bt,id='k3_'+(++uid),x0=c.xd[0],x1=c.xd[1],y0=c.yd[0],y1=c.yd[1];
+ function X(v){return ox+l+(Math.max(x0,Math.min(x1,v))-x0)/(x1-x0)*pw}
+ function Y(v){return oy+t+ph-(Math.max(y0,Math.min(y1,v))-y0)/(y1-y0)*ph}
+ var s='<clipPath id="'+id+'"><rect x="'+(ox+l)+'" y="'+(oy+t)+'" width="'+pw+'" height="'+ph+'"/></clipPath>';
+ s+='<line x1="'+(ox+l)+'" x2="'+(ox+l)+'" y1="'+(oy+t)+'" y2="'+(oy+t+ph)+'" stroke="#5B6068" stroke-width="2"/><line x1="'+(ox+l)+'" x2="'+(ox+l+pw)+'" y1="'+(oy+t+ph)+'" y2="'+(oy+t+ph)+'" stroke="#5B6068" stroke-width="2"/><g clip-path="url(#'+id+')">';
+ (c.lines||[]).forEach(function(L){s+='<line x1="'+X(x0)+'" y1="'+Y(L.a+L.b*x0)+'" x2="'+X(x1)+'" y2="'+Y(L.a+L.b*x1)+'" stroke="'+L.c+'" stroke-width="'+(L.w||5)+'"'+(L.d?' stroke-dasharray="12 9"':'')+'/>'});
+ c.pts.forEach(function(p){if(p.k==0)s+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="'+(c.r||6)+'" fill="#3B6FB6" fill-opacity=".85"/>'});
+ s+='</g><text x="'+(ox+l+pw/2)+'" y="'+(oy+h-12)+'" font-size="24" text-anchor="middle" fill="#5B6068">'+(c.xl||'')+'</text><text transform="translate('+(ox+24)+' '+(oy+t+ph/2)+') rotate(-90)" font-size="24" text-anchor="middle" fill="#5B6068">'+(c.yl||'')+'</text>';
+ return s}
+var S=0;function ease(t){return t*t*(3-2*t)}
+function lvl(p){if(p>=0.95)return 0;if(p>=0.75)return 1-ease((p-0.75)/0.2);if(p>=0.45)return 1;if(p>=0.15)return ease((p-0.15)/0.3);return 0}
+var d=D(5,40,1.5,65,-3,6),h='',pts=d.X.map(function(x,i){return{x:x,y:d.Y[i],k:0}});
+var T=-3;
+function panel(ox,sl,title,col,chips){
+ h+='<text x="'+(ox+400)+'" y="34" font-size="36" font-weight="700" text-anchor="middle" fill="#1F2A37">'+title+'</text>';
+ h+=chart(ox,46,800,330,{xd:[0,10],yd:[20,70],pts:pts,xl:'Hours of practice (X)',yl:'Mistakes (Y)',lines:[{a:65,b:-3,c:'#15803D',d:1,w:4},{a:50-5*(T+(sl-T)*S),b:T+(sl-T)*S,c:'#C2410C',w:7}]});
+ chips.forEach(function(t,i){h+='<rect x="'+(ox+40)+'" y="'+(394+i*70)+'" width="760" height="58" rx="14" fill="'+col[0]+'"/><text x="'+(ox+420)+'" y="'+(394+i*70+41)+'" font-size="36" font-weight="700" text-anchor="middle" fill="'+col[1]+'">'+t+'</text>'});
+}
+function frame(){h='';panel(0,-1.5,'Estimate −1.5, truth −3',['#FBE9DD','#7A2E08'],['Effect looks WEAKER','UNDERestimate','Closer to zero','The number goes UP (−3 to −1.5)']);panel(860,-4.5,'Estimate −4.5, truth −3',['#E4EEF9','#1B3F73'],['Effect looks STRONGER','OVERestimate','Further from zero','The number goes DOWN (−3 to −4.5)']);document.getElementById('s3').innerHTML=h}
+var t0=Date.now();function tick(){var p=((Date.now()-t0)/8000)%1;S=lvl(p);frame();__raf(tick,'s3')}tick();
+})();</script></div>
+<p style="position:absolute;left:128px;top:910px;width:1664px;font-size:32px;font-weight:600">Over/under = how strong the effect looks. Up/down = what the number does. With a negative truth they point opposite ways.</p>
+
+</section>
+</div><div class="slide" data-i="19"><section class="sl" id="cover" style="background:#1F2A37;color:#F3F1EA;font-family:'Public Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<p style="font-size:28px;color:#9DBFEA;font-weight:700;letter-spacing:2px;text-transform:uppercase">POLS0007 · Week 4</p>
+<h1 style="font-size:104px;font-weight:700;line-height:1.1">Measurement error and selection bias</h1>
+<p style="font-size:40px;color:#C9CED6">Seminar paper: Zwaan, ter Bogt &amp; Raaijmakers (2009), career success of pop musicians</p>
+
+</section>
+</div><div class="slide" data-i="20"><section class="sl" id="plan" style="background:#FBFBF8;color:#1F2A37;font-family:'Public Sans', Arial, sans-serif;padding:120px 128px;display:flex;flex-direction:column;gap:48px">
+<h2 style="font-size:72px;font-weight:700;line-height:1.1">Four ideas today</h2>
+<p style="font-size:36px;color:#4A5563">Each one uses the Zwaan paper as its example.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+<div style="background:#FFFFFF;border:1px solid #E3E1DA;border-radius:16px;padding:36px;display:flex;flex-direction:column;gap:10px">
+<p style="font-size:28px;color:#2F5D9E;font-weight:700">1</p>
+<h3 style="font-size:44px;font-weight:700">Operationalisation</h3>
+<p style="font-size:32px;color:#4A5563">Turning an idea into something we can measure</p>
+</div>
+<div style="background:#FFFFFF;border:1px solid #E3E1DA;border-radius:16px;padding:36px;display:flex;flex-direction:column;gap:10px">
+<p style="font-size:28px;color:#2F5D9E;font-weight:700">2</p>
+<h3 style="font-size:44px;font-weight:700">Measurement error</h3>
+<p style="font-size:32px;color:#4A5563">What happens when the measure is noisy</p>
+</div>
+<div style="background:#FFFFFF;border:1px solid #E3E1DA;border-radius:16px;padding:36px;display:flex;flex-direction:column;gap:10px">
+<p style="font-size:28px;color:#2F5D9E;font-weight:700">3</p>
+<h3 style="font-size:44px;font-weight:700">Selection bias</h3>
+<p style="font-size:32px;color:#4A5563">What happens when our sample is not everyone</p>
+</div>
+<div style="background:#FFFFFF;border:1px solid #E3E1DA;border-radius:16px;padding:36px;display:flex;flex-direction:column;gap:10px">
+<p style="font-size:28px;color:#2F5D9E;font-weight:700">4</p>
+<h3 style="font-size:44px;font-weight:700">Collider bias</h3>
+<p style="font-size:32px;color:#4A5563">How picking on one thing creates a false link</p>
+</div>
+</div>
+
+</section>
+</div><div class="slide" data-i="21"><section class="sl" id="operationalise" style="display:flex; flex-direction:column; gap:20px; padding:100px 128px; background:#fbfbf8">
+  <h2 style="font-family:'Public Sans', Arial, sans-serif; font-size:60px; font-weight:700; line-height:1.1; color:#1f2a37">Operationalising: from an idea to something we can measure</h2>
+  <p style="position:absolute; top:260px; left:128px; width:600px; font-family:'Public Sans', Arial, sans-serif; font-size:36px; font-weight:700; text-align:center; color:#2f5d9e">CONCEPT (the idea)</p>
+  <p style="position:absolute; top:260px; left:1000px; width:792px; font-family:'Public Sans', Arial, sans-serif; font-size:36px; font-weight:700; text-align:center; color:#b4470f">MEASURE (what we record)</p>
+  <div style="position:absolute; top:320px; left:128px; width:600px; height:200px; display:flex; flex-direction:column; background:#e8eef7; border:3px solid #2f5d9e; border-radius:18px">
+  </div>
+  <p style="position:absolute; top:385px; left:128px; width:600px; font-family:'Public Sans', Arial, sans-serif; font-size:54px; font-weight:700; text-align:center; color:#1f2a37">Talent (X)</p>
+  <div style="position:absolute; top:385px; left:770px; width:190px; height:70px; background:#9aa0a8;clip-path:polygon(0 25%,60% 25%,60% 0,100% 50%,60% 100%,60% 75%,0 75%);"></div>
+  <div style="position:absolute; top:320px; left:1000px; width:792px; height:200px; display:flex; flex-direction:column; background:#fbe9dd; border:3px solid #b4470f; border-radius:18px">
+  </div>
+  <p style="position:absolute; top:360px; left:1030px; width:732px; font-family:'Public Sans', Arial, sans-serif; font-size:42px; font-weight:700; text-align:center; color:#1f2a37">A self-rating: 3 questions comparing yourself with other musicians</p>
+  <div style="position:absolute; top:570px; left:128px; width:600px; height:200px; display:flex; flex-direction:column; background:#e8eef7; border:3px solid #2f5d9e; border-radius:18px">
+  </div>
+  <p style="position:absolute; top:635px; left:128px; width:600px; font-family:'Public Sans', Arial, sans-serif; font-size:54px; font-weight:700; text-align:center; color:#1f2a37">Career success (Y)</p>
+  <div style="position:absolute; top:635px; left:770px; width:190px; height:70px; background:#9aa0a8;clip-path:polygon(0 25%,60% 25%,60% 0,100% 50%,60% 100%,60% 75%,0 75%);"></div>
+  <div style="position:absolute; top:570px; left:1000px; width:792px; height:200px; display:flex; flex-direction:column; background:#fbe9dd; border:3px solid #b4470f; border-radius:18px">
+    <p style="font-family:'Public Sans', Arial, sans-serif; font-size:42px; font-weight:700; text-align:center; color:#1f2a37">What they report: radio and TV airplay, CD sales, how often they perform</p>
+  </div>
+  <p id="e13-18vmihq" style="position:absolute; top:810px; left:128px; width:1664px; font-family:'Public Sans', Arial, sans-serif; font-size:40px; font-weight:700; color:#4a5563">Ask of any study: how close is the measure to the idea?</p>
+  
+</section>
+</div><div class="slide" data-i="22"><section class="sl" id="valrel" style="background:#FBFBF8;color:#1F2A37;font-family:'Public Sans', Arial, sans-serif;padding:100px 128px;display:flex;flex-direction:column;gap:20px">
+<h2 style="font-size:60px;font-weight:700;line-height:1.1">Reliable vs valid: the dartboard</h2>
+<svg aria-label="Four dartboards. 1: darts tightly grouped on the bullseye. 2: darts tightly grouped away from the bullseye. 3: darts spread around the bullseye. 4: darts spread and away from the bullseye." viewBox="0 0 1664 380" width="1664" height="380" style="position:absolute;left:128px;top:190px;width:1664px;height:380px">
+<g fill="#FFFFFF" stroke="#5B6068" stroke-width="3"><circle cx="180" cy="190" r="170"/><circle cx="614" cy="190" r="170"/><circle cx="1048" cy="190" r="170"/><circle cx="1482" cy="190" r="170"/></g>
+<g fill="#E8EEF7" stroke="#5B6068" stroke-width="2"><circle cx="180" cy="190" r="115"/><circle cx="614" cy="190" r="115"/><circle cx="1048" cy="190" r="115"/><circle cx="1482" cy="190" r="115"/></g>
+<g fill="#FFFFFF" stroke="#5B6068" stroke-width="2"><circle cx="180" cy="190" r="60"/><circle cx="614" cy="190" r="60"/><circle cx="1048" cy="190" r="60"/><circle cx="1482" cy="190" r="60"/></g>
+<g fill="#B4470F" stroke="#5B6068" stroke-width="2"><circle cx="180" cy="190" r="20"/><circle cx="614" cy="190" r="20"/><circle cx="1048" cy="190" r="20"/><circle cx="1482" cy="190" r="20"/></g>
+<g fill="#1F2A37" stroke="#FFFFFF" stroke-width="2.5">
+<circle cx="178" cy="186" r="9"/><circle cx="190" cy="196" r="9"/><circle cx="168" cy="198" r="9"/><circle cx="186" cy="176" r="9"/><circle cx="174" cy="206" r="9"/>
+<circle cx="552" cy="128" r="9"/><circle cx="564" cy="138" r="9"/><circle cx="544" cy="140" r="9"/><circle cx="560" cy="120" r="9"/><circle cx="550" cy="148" r="9"/>
+<circle cx="1100" cy="140" r="9"/><circle cx="990" cy="210" r="9"/><circle cx="1070" cy="268" r="9"/><circle cx="1010" cy="110" r="9"/><circle cx="1122" cy="220" r="9"/>
+<circle cx="1530" cy="250" r="9"/><circle cx="1440" cy="290" r="9"/><circle cx="1560" cy="180" r="9"/><circle cx="1400" cy="230" r="9"/><circle cx="1500" cy="320" r="9"/>
+</g>
+</svg>
+<p style="position:absolute;left:128px;top:585px;width:360px;font-size:34px;font-weight:700;text-align:center;color:#14532D">Reliable and valid</p>
+<p style="position:absolute;left:562px;top:585px;width:360px;font-size:34px;font-weight:700;text-align:center;color:#7A2E08">Reliable, not valid</p>
+<p style="position:absolute;left:996px;top:585px;width:360px;font-size:34px;font-weight:700;text-align:center;color:#7A2E08">Not reliable</p>
+<p style="position:absolute;left:1430px;top:585px;width:360px;font-size:34px;font-weight:700;text-align:center;color:#7A2E08">Neither</p>
+<div style="position:absolute;left:128px;top:700px;width:810px;background:#FFFFFF;border:2px solid #2F5D9E;border-radius:16px;padding:22px 28px">
+<p style="font-size:38px;font-weight:700;color:#2F5D9E">Reliable = darts close together</p>
+<p style="font-size:32px;color:#4A5563">Same answer each time. The 3 talent questions agree (Cronbach’s alpha).</p>
+</div>
+<div style="position:absolute;left:982px;top:700px;width:810px;background:#FFFFFF;border:2px solid #B4470F;border-radius:16px;padding:22px 28px">
+<p style="font-size:38px;font-weight:700;color:#B4470F">Valid = darts on the bullseye</p>
+<p style="font-size:32px;color:#4A5563">Measures the right thing. Does a self-rating measure real talent?</p>
+</div>
+
+</section>
+</div><div class="slide" data-i="23"><section class="sl" id="q-maya" style="background:#FBFBF8;color:#1F2A37;font-family:'Public Sans', Arial, sans-serif;padding:100px 128px;display:flex;flex-direction:column;gap:20px">
+<h2 style="font-size:60px;font-weight:700;line-height:1.1">Maya’s true talent is 5. She rates herself 3.</h2>
+<p style="position:absolute;left:128px;top:200px;width:900px;font-size:44px;font-weight:700">1. Did Maya over- or underestimate?</p>
+<p style="position:absolute;left:128px;top:268px;width:200px;font-size:44px;font-weight:700;border:3px solid #2F5D9E;border-radius:14px;padding:6px 0;text-align:center">Over</p>
+<p style="position:absolute;left:350px;top:268px;width:200px;font-size:44px;font-weight:700;border:3px solid #2F5D9E;border-radius:14px;padding:6px 0;text-align:center">Under</p>
+<p class="bld" data-step="1"  style="position:absolute;left:590px;top:268px;width:1200px;font-size:42px;font-weight:700;background:#E6F4EA;color:#14532D;border-radius:14px;padding:8px 24px">Under: 3 is lower than her real 5</p>
+<p style="position:absolute;left:128px;top:370px;width:1664px;font-size:44px;font-weight:700">2. Which graph shows Maya’s dot?</p>
+<div style="position:absolute;left:128px;top:440px;width:1664px;height:400px"><svg id="s23" viewBox="0 0 1664 400" width="1664" height="400"></svg><script>(function(){
+function R(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function G(r){var u=0,v=r();while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v)}
+var mean=function(a){return a.reduce(function(p,c){return p+c},0)/a.length},cen=function(a){var m=mean(a);return a.map(function(v){return v-m})},dot=function(a,b){return a.reduce(function(p,c,i){return p+c*b[i]},0)};
+function unit(a){a=cen(a);var s=Math.sqrt(dot(a,a)/a.length);return a.map(function(v){return v/s})}
+function perp(a,bs){a=cen(a);bs.forEach(function(b){var k=dot(a,b)/dot(b,b);a=a.map(function(v,i){return v-k*b[i]})});return unit(a)}
+function D(seed,N,sx,a,b,sy){var r=R(seed),g=function(){return Array.from({length:N},function(){return G(r)})},z=unit(g()),u=perp(g(),[z]),e=perp(g(),[z,u]),f=perp(g(),[z,u,e]),X=z.map(function(v){return 5+sx*v});return{X:X,Y:X.map(function(x,i){return a+b*x+sy*u[i]}),ey:e,ex:f}}
+var uid=0;
+function chart(ox,oy,w,h,c){
+ var l=64,bt=52,t=8,rr=8,pw=w-l-rr,ph=h-t-bt,id='k23_'+(++uid),x0=c.xd[0],x1=c.xd[1],y0=c.yd[0],y1=c.yd[1];
+ function X(v){return ox+l+(Math.max(x0,Math.min(x1,v))-x0)/(x1-x0)*pw}
+ function Y(v){return oy+t+ph-(Math.max(y0,Math.min(y1,v))-y0)/(y1-y0)*ph}
+ var s='<clipPath id="'+id+'"><rect x="'+(ox+l)+'" y="'+(oy+t)+'" width="'+pw+'" height="'+ph+'"/></clipPath>';
+ s+='<line x1="'+(ox+l)+'" x2="'+(ox+l)+'" y1="'+(oy+t)+'" y2="'+(oy+t+ph)+'" stroke="#5B6068" stroke-width="2"/><line x1="'+(ox+l)+'" x2="'+(ox+l+pw)+'" y1="'+(oy+t+ph)+'" y2="'+(oy+t+ph)+'" stroke="#5B6068" stroke-width="2"/><g clip-path="url(#'+id+')">';
+ c.pts.forEach(function(p){if(p.k==0)s+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="'+(c.r||6)+'" fill="#3B6FB6" fill-opacity=".85"/>'});
+ c.pts.forEach(function(p){if(p.k==3)s+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="20" fill="none" stroke="#1F2A37" stroke-width="3.5" stroke-dasharray="6 5"/>';if(p.k==2)s+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="13" fill="#F59E0B" stroke="#1F2A37" stroke-width="3"/>'});
+ s+='</g><text x="'+(ox+l+pw/2)+'" y="'+(oy+h-12)+'" font-size="26" text-anchor="middle" fill="#5B6068">'+(c.xl||'')+'</text><text transform="translate('+(ox+24)+' '+(oy+t+ph/2)+') rotate(-90)" font-size="26" text-anchor="middle" fill="#5B6068">'+(c.yl||'')+'</text>';
+ return s}
+var d=D(5,40,1.5,25,3,6),h='',base=d.X.map(function(x,i){return{x:x,y:d.Y[i],k:0}});
+[3,5,7].forEach(function(fx,i){var ox=i*572,p=base.concat([{x:5,y:40,k:3},{x:fx,y:40,k:2}]);
+ h+=chart(ox,0,520,400,{xd:[0,10],yd:[10,70],pts:p,xl:'Talent rating (X)',yl:'Career success (Y)'});
+ h+='<rect x="'+(ox+84)+'" y="14" width="64" height="64" rx="14" fill="#1F2A37"/><text x="'+(ox+116)+'" y="62" font-size="46" font-weight="700" text-anchor="middle" fill="#FFFFFF">'+'ABC'[i]+'</text>'});
+document.getElementById('s23').innerHTML=h;
+})();</script></div>
+<p style="position:absolute;left:128px;top:845px;width:1664px;font-size:30px;color:#4A5563"><b style="color:#B45309">Orange dot</b> = Maya’s dot. <b>Dashed circle</b> = where she really belongs (talent 5).</p>
+<p class="bld" data-step="2"  style="position:absolute;left:128px;top:885px;width:1664px;font-size:40px;font-weight:700;background:#E6F4EA;color:#14532D;border-radius:14px;padding:10px 24px">A. Her rating is too low, so her dot slides LEFT.</p>
+
+</section>
+</div><div class="slide" data-i="24"><section class="sl" id="q-sam" style="background:#FBFBF8;color:#1F2A37;font-family:'Public Sans', Arial, sans-serif;padding:100px 128px;display:flex;flex-direction:column;gap:20px">
+<h2 style="font-size:60px;font-weight:700;line-height:1.1">Sam’s true talent is 5. He rates himself 7.</h2>
+<p style="position:absolute;left:128px;top:200px;width:900px;font-size:44px;font-weight:700">1. Did Sam over- or underestimate?</p>
+<p style="position:absolute;left:128px;top:268px;width:200px;font-size:44px;font-weight:700;border:3px solid #2F5D9E;border-radius:14px;padding:6px 0;text-align:center">Over</p>
+<p style="position:absolute;left:350px;top:268px;width:200px;font-size:44px;font-weight:700;border:3px solid #2F5D9E;border-radius:14px;padding:6px 0;text-align:center">Under</p>
+<p class="bld" data-step="1"  style="position:absolute;left:590px;top:268px;width:1200px;font-size:42px;font-weight:700;background:#E6F4EA;color:#14532D;border-radius:14px;padding:8px 24px">Over: 7 is higher than his real 5</p>
+<p style="position:absolute;left:128px;top:370px;width:1664px;font-size:44px;font-weight:700">2. Which graph shows Sam’s dot?</p>
+<div style="position:absolute;left:128px;top:440px;width:1664px;height:400px"><svg id="s24" viewBox="0 0 1664 400" width="1664" height="400"></svg><script>(function(){
+function R(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function G(r){var u=0,v=r();while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v)}
+var mean=function(a){return a.reduce(function(p,c){return p+c},0)/a.length},cen=function(a){var m=mean(a);return a.map(function(v){return v-m})},dot=function(a,b){return a.reduce(function(p,c,i){return p+c*b[i]},0)};
+function unit(a){a=cen(a);var s=Math.sqrt(dot(a,a)/a.length);return a.map(function(v){return v/s})}
+function perp(a,bs){a=cen(a);bs.forEach(function(b){var k=dot(a,b)/dot(b,b);a=a.map(function(v,i){return v-k*b[i]})});return unit(a)}
+function D(seed,N,sx,a,b,sy){var r=R(seed),g=function(){return Array.from({length:N},function(){return G(r)})},z=unit(g()),u=perp(g(),[z]),e=perp(g(),[z,u]),f=perp(g(),[z,u,e]),X=z.map(function(v){return 5+sx*v});return{X:X,Y:X.map(function(x,i){return a+b*x+sy*u[i]}),ey:e,ex:f}}
+var uid=0;
+function chart(ox,oy,w,h,c){
+ var l=64,bt=52,t=8,rr=8,pw=w-l-rr,ph=h-t-bt,id='k24_'+(++uid),x0=c.xd[0],x1=c.xd[1],y0=c.yd[0],y1=c.yd[1];
+ function X(v){return ox+l+(Math.max(x0,Math.min(x1,v))-x0)/(x1-x0)*pw}
+ function Y(v){return oy+t+ph-(Math.max(y0,Math.min(y1,v))-y0)/(y1-y0)*ph}
+ var s='<clipPath id="'+id+'"><rect x="'+(ox+l)+'" y="'+(oy+t)+'" width="'+pw+'" height="'+ph+'"/></clipPath>';
+ s+='<line x1="'+(ox+l)+'" x2="'+(ox+l)+'" y1="'+(oy+t)+'" y2="'+(oy+t+ph)+'" stroke="#5B6068" stroke-width="2"/><line x1="'+(ox+l)+'" x2="'+(ox+l+pw)+'" y1="'+(oy+t+ph)+'" y2="'+(oy+t+ph)+'" stroke="#5B6068" stroke-width="2"/><g clip-path="url(#'+id+')">';
+ c.pts.forEach(function(p){if(p.k==0)s+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="'+(c.r||6)+'" fill="#3B6FB6" fill-opacity=".85"/>'});
+ c.pts.forEach(function(p){if(p.k==3)s+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="20" fill="none" stroke="#1F2A37" stroke-width="3.5" stroke-dasharray="6 5"/>';if(p.k==2)s+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="13" fill="#F59E0B" stroke="#1F2A37" stroke-width="3"/>'});
+ s+='</g><text x="'+(ox+l+pw/2)+'" y="'+(oy+h-12)+'" font-size="26" text-anchor="middle" fill="#5B6068">'+(c.xl||'')+'</text><text transform="translate('+(ox+24)+' '+(oy+t+ph/2)+') rotate(-90)" font-size="26" text-anchor="middle" fill="#5B6068">'+(c.yl||'')+'</text>';
+ return s}
+var d=D(5,40,1.5,25,3,6),h='',base=d.X.map(function(x,i){return{x:x,y:d.Y[i],k:0}});
+[3,7,5].forEach(function(fx,i){var ox=i*572,p=base.concat([{x:5,y:40,k:3},{x:fx,y:40,k:2}]);
+ h+=chart(ox,0,520,400,{xd:[0,10],yd:[10,70],pts:p,xl:'Talent rating (X)',yl:'Career success (Y)'});
+ h+='<rect x="'+(ox+84)+'" y="14" width="64" height="64" rx="14" fill="#1F2A37"/><text x="'+(ox+116)+'" y="62" font-size="46" font-weight="700" text-anchor="middle" fill="#FFFFFF">'+'ABC'[i]+'</text>'});
+document.getElementById('s24').innerHTML=h;
+})();</script></div>
+<p style="position:absolute;left:128px;top:845px;width:1664px;font-size:30px;color:#4A5563"><b style="color:#B45309">Orange dot</b> = Sam’s dot. <b>Dashed circle</b> = where he really belongs (talent 5).</p>
+<p class="bld" data-step="2"  style="position:absolute;left:128px;top:885px;width:1664px;font-size:40px;font-weight:700;background:#E6F4EA;color:#14532D;border-radius:14px;padding:10px 24px">B. His rating is too high, so his dot slides RIGHT.</p>
+
+</section>
+</div><div class="slide" data-i="25"><section class="sl" id="q-random" style="background:#FBFBF8;color:#1F2A37;font-family:'Public Sans', Arial, sans-serif;padding:100px 128px;display:flex;flex-direction:column;gap:20px">
+<h2 style="font-size:60px;font-weight:700;line-height:1.1">Talent ratings are wrong at random</h2>
+<div style="position:absolute;left:128px;top:195px;width:900px">
+<table style="font-size:36px;color:#1F2A37;width:100%">
+<tr><th style="width:28%;text-align:left">Musician</th><th style="width:28%;text-align:left">True talent</th><th style="width:44%;text-align:left">Their rating</th></tr>
+<tr><td>Maya</td><td>5</td><td>3 (too low)</td></tr>
+<tr><td>Sam</td><td>5</td><td>7 (too high)</td></tr>
+<tr><td>Priya</td><td>6</td><td>4 (too low)</td></tr>
+</table>
+</div>
+<p style="position:absolute;left:1080px;top:200px;width:712px;font-size:36px;color:#4A5563">People compare themselves with different groups. So some rate too high, some too low, with <b>no pattern</b>.</p>
+<p style="position:absolute;left:128px;top:445px;width:1664px;font-size:44px;font-weight:700">Which graph shows our estimate?</p>
+<div style="position:absolute;left:128px;top:505px;width:1664px;height:370px"><svg id="s25" viewBox="0 0 1664 370" width="1664" height="370"></svg><script>(function(){
+function R(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function G(r){var u=0,v=r();while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v)}
+var mean=function(a){return a.reduce(function(p,c){return p+c},0)/a.length},cen=function(a){var m=mean(a);return a.map(function(v){return v-m})},dot=function(a,b){return a.reduce(function(p,c,i){return p+c*b[i]},0)};
+function unit(a){a=cen(a);var s=Math.sqrt(dot(a,a)/a.length);return a.map(function(v){return v/s})}
+function perp(a,bs){a=cen(a);bs.forEach(function(b){var k=dot(a,b)/dot(b,b);a=a.map(function(v,i){return v-k*b[i]})});return unit(a)}
+function D(seed,N,sx,a,b,sy){var r=R(seed),g=function(){return Array.from({length:N},function(){return G(r)})},z=unit(g()),u=perp(g(),[z]),e=perp(g(),[z,u]),f=perp(g(),[z,u,e]),X=z.map(function(v){return 5+sx*v});return{X:X,Y:X.map(function(x,i){return a+b*x+sy*u[i]}),ey:e,ex:f}}
+var uid=0;
+function chart(ox,oy,w,h,c){
+ var l=64,bt=52,t=8,rr=8,pw=w-l-rr,ph=h-t-bt,id='k25_'+(++uid),x0=c.xd[0],x1=c.xd[1],y0=c.yd[0],y1=c.yd[1];
+ function X(v){return ox+l+(Math.max(x0,Math.min(x1,v))-x0)/(x1-x0)*pw}
+ function Y(v){return oy+t+ph-(Math.max(y0,Math.min(y1,v))-y0)/(y1-y0)*ph}
+ var s='<clipPath id="'+id+'"><rect x="'+(ox+l)+'" y="'+(oy+t)+'" width="'+pw+'" height="'+ph+'"/></clipPath>';
+ s+='<line x1="'+(ox+l)+'" x2="'+(ox+l)+'" y1="'+(oy+t)+'" y2="'+(oy+t+ph)+'" stroke="#5B6068" stroke-width="2"/><line x1="'+(ox+l)+'" x2="'+(ox+l+pw)+'" y1="'+(oy+t+ph)+'" y2="'+(oy+t+ph)+'" stroke="#5B6068" stroke-width="2"/><g clip-path="url(#'+id+')">';
+ (c.lines||[]).forEach(function(L){s+='<line x1="'+X(x0)+'" y1="'+Y(L.a+L.b*x0)+'" x2="'+X(x1)+'" y2="'+Y(L.a+L.b*x1)+'" stroke="'+L.c+'" stroke-width="'+(L.w||5)+'"'+(L.d?' stroke-dasharray="12 9"':'')+'/>'});
+ c.pts.forEach(function(p){s+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="'+(c.r||6)+'" fill="#3B6FB6" fill-opacity=".85"/>'});
+ s+='</g><text x="'+(ox+l+pw/2)+'" y="'+(oy+h-12)+'" font-size="26" text-anchor="middle" fill="#5B6068">'+(c.xl||'')+'</text><text transform="translate('+(ox+24)+' '+(oy+t+ph/2)+') rotate(-90)" font-size="26" text-anchor="middle" fill="#5B6068">'+(c.yl||'')+'</text>';
+ return s}
+var d=D(5,40,1.5,25,3,6),h='',pts=d.X.map(function(x,i){return{x:x,y:d.Y[i]}});
+[1.5,4.5,3].forEach(function(sl,i){var ox=i*572;
+ h+=chart(ox,0,520,370,{xd:[0,10],yd:[15,65],pts:pts,xl:'Talent rating (X)',yl:'Career success (Y)',lines:[{a:25,b:3,c:'#15803D',d:1,w:4},{a:40-5*sl,b:sl,c:'#C2410C',w:6}]});
+ h+='<rect x="'+(ox+84)+'" y="12" width="64" height="64" rx="14" fill="#1F2A37"/><text x="'+(ox+116)+'" y="60" font-size="46" font-weight="700" text-anchor="middle" fill="#FFFFFF">'+'ABC'[i]+'</text>'});
+document.getElementById('s25').innerHTML=h;
+})();</script></div>
+<p class="bld" data-step="1"  style="position:absolute;left:128px;top:885px;width:1664px;font-size:38px;font-weight:700;background:#E6F4EA;color:#14532D;border-radius:14px;padding:10px 24px">A. Dots slide sideways, so the line is FLATTER: effect looks weaker, UNDERestimate.</p>
+
+</section>
+</div><div class="slide" data-i="26"><section class="sl" id="q-y" style="background:#FBFBF8;color:#1F2A37;font-family:'Public Sans', Arial, sans-serif;padding:100px 128px;display:flex;flex-direction:column;gap:20px">
+<h2 style="font-size:60px;font-weight:700;line-height:1.1">Reported success is wrong at random</h2>
+<div style="position:absolute;left:128px;top:195px;width:900px">
+<table style="font-size:36px;color:#1F2A37;width:100%">
+<tr><th style="width:28%;text-align:left">Musician</th><th style="width:34%;text-align:left">Real CD sales</th><th style="width:38%;text-align:left">They say</th></tr>
+<tr><td>Jo</td><td>600</td><td>1,000 (too high)</td></tr>
+<tr><td>Ali</td><td>500</td><td>300 (too low)</td></tr>
+<tr><td>Lee</td><td>300</td><td>450 (too high)</td></tr>
+</table>
+</div>
+<p style="position:absolute;left:1080px;top:200px;width:712px;font-size:36px;color:#4A5563">People forget their numbers. Some guess too high, some too low, with <b>no pattern</b>.</p>
+<p style="position:absolute;left:128px;top:445px;width:1664px;font-size:44px;font-weight:700">Which graph shows our estimate?</p>
+<div style="position:absolute;left:128px;top:505px;width:1664px;height:370px"><svg id="s26" viewBox="0 0 1664 370" width="1664" height="370"></svg><script>(function(){
+function R(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function G(r){var u=0,v=r();while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v)}
+var mean=function(a){return a.reduce(function(p,c){return p+c},0)/a.length},cen=function(a){var m=mean(a);return a.map(function(v){return v-m})},dot=function(a,b){return a.reduce(function(p,c,i){return p+c*b[i]},0)};
+function unit(a){a=cen(a);var s=Math.sqrt(dot(a,a)/a.length);return a.map(function(v){return v/s})}
+function perp(a,bs){a=cen(a);bs.forEach(function(b){var k=dot(a,b)/dot(b,b);a=a.map(function(v,i){return v-k*b[i]})});return unit(a)}
+function D(seed,N,sx,a,b,sy){var r=R(seed),g=function(){return Array.from({length:N},function(){return G(r)})},z=unit(g()),u=perp(g(),[z]),e=perp(g(),[z,u]),f=perp(g(),[z,u,e]),X=z.map(function(v){return 5+sx*v});return{X:X,Y:X.map(function(x,i){return a+b*x+sy*u[i]}),ey:e,ex:f}}
+var uid=0;
+function chart(ox,oy,w,h,c){
+ var l=64,bt=52,t=8,rr=8,pw=w-l-rr,ph=h-t-bt,id='k26_'+(++uid),x0=c.xd[0],x1=c.xd[1],y0=c.yd[0],y1=c.yd[1];
+ function X(v){return ox+l+(Math.max(x0,Math.min(x1,v))-x0)/(x1-x0)*pw}
+ function Y(v){return oy+t+ph-(Math.max(y0,Math.min(y1,v))-y0)/(y1-y0)*ph}
+ var s='<clipPath id="'+id+'"><rect x="'+(ox+l)+'" y="'+(oy+t)+'" width="'+pw+'" height="'+ph+'"/></clipPath>';
+ s+='<line x1="'+(ox+l)+'" x2="'+(ox+l)+'" y1="'+(oy+t)+'" y2="'+(oy+t+ph)+'" stroke="#5B6068" stroke-width="2"/><line x1="'+(ox+l)+'" x2="'+(ox+l+pw)+'" y1="'+(oy+t+ph)+'" y2="'+(oy+t+ph)+'" stroke="#5B6068" stroke-width="2"/><g clip-path="url(#'+id+')">';
+ (c.lines||[]).forEach(function(L){s+='<line x1="'+X(x0)+'" y1="'+Y(L.a+L.b*x0)+'" x2="'+X(x1)+'" y2="'+Y(L.a+L.b*x1)+'" stroke="'+L.c+'" stroke-width="'+(L.w||5)+'"'+(L.d?' stroke-dasharray="12 9"':'')+'/>'});
+ c.pts.forEach(function(p){s+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="'+(c.r||6)+'" fill="#3B6FB6" fill-opacity=".85"/>'});
+ s+='</g><text x="'+(ox+l+pw/2)+'" y="'+(oy+h-12)+'" font-size="26" text-anchor="middle" fill="#5B6068">'+(c.xl||'')+'</text><text transform="translate('+(ox+24)+' '+(oy+t+ph/2)+') rotate(-90)" font-size="26" text-anchor="middle" fill="#5B6068">'+(c.yl||'')+'</text>';
+ return s}
+var d=D(5,40,1.5,25,3,6),h='',pts=d.X.map(function(x,i){return{x:x,y:d.Y[i]+7.5*0.9*d.ey[i]}});
+[4.5,3,1.5].forEach(function(sl,i){var ox=i*572;
+ h+=chart(ox,0,520,370,{xd:[0,10],yd:[5,75],pts:pts,xl:'Talent rating (X)',yl:'Reported success (Y)',lines:[{a:25,b:3,c:'#15803D',d:1,w:4},{a:40-5*sl,b:sl,c:'#C2410C',w:6}]});
+ h+='<rect x="'+(ox+84)+'" y="12" width="64" height="64" rx="14" fill="#1F2A37"/><text x="'+(ox+116)+'" y="60" font-size="46" font-weight="700" text-anchor="middle" fill="#FFFFFF">'+'ABC'[i]+'</text>'});
+document.getElementById('s26').innerHTML=h;
+})();</script></div>
+<p class="bld" data-step="1"  style="position:absolute;left:128px;top:885px;width:1664px;font-size:38px;font-weight:700;background:#E6F4EA;color:#14532D;border-radius:14px;padding:10px 24px">B. Dots slide up and down, the line stays: NOT weaker or stronger, just messier.</p>
+
+</section>
+</div><div class="slide" data-i="27"><section class="sl" id="q-controls" style="background:#FBFBF8;color:#1F2A37;font-family:'Public Sans', Arial, sans-serif;padding:100px 128px;display:flex;flex-direction:column;gap:20px">
+<h2 style="font-size:60px;font-weight:700;line-height:1.1">What is left of the talent rating?</h2>
+<p style="position:absolute;left:128px;top:200px;width:1664px;font-size:40px;color:#4A5563">A talent self-rating = <b style="color:#2F5D9E">real talent</b> + <b style="color:#B4470F">confidence</b> (too high or too low).</p>
+<p style="position:absolute;left:128px;top:290px;width:200px;font-size:40px;font-weight:700">Before</p>
+<p style="position:absolute;left:340px;top:280px;width:700px;font-size:40px;font-weight:700;background:#2F5D9E;color:#FFFFFF;border-radius:12px;padding:20px 0;text-align:center">Real talent</p>
+<p style="position:absolute;left:1040px;top:280px;width:500px;font-size:40px;font-weight:700;background:#B4470F;color:#FFFFFF;border-radius:12px;padding:20px 0;text-align:center">Confidence</p>
+<p style="position:absolute;left:128px;top:400px;width:1664px;font-size:38px;font-weight:600">The paper also holds constant music lessons, conservatory and being professional. <span style="color:#2F5D9E">Real talent helps people get all three.</span></p>
+<x-shape kind="arrow-down" style="position:absolute;left:810px;top:500px;width:60px;height:80px;background:#9AA0A8"></x-shape>
+<p style="position:absolute;left:128px;top:600px;width:200px;font-size:40px;font-weight:700">After</p>
+<p class="bld" data-step="1"  style="position:absolute;left:340px;top:590px;width:200px;font-size:34px;font-weight:700;background:#2F5D9E;color:#FFFFFF;border-radius:12px;padding:26px 0;text-align:center">Little</p>
+<p class="bld" data-step="1"  style="position:absolute;left:540px;top:590px;width:500px;font-size:40px;font-weight:700;background:#B4470F;color:#FFFFFF;border-radius:12px;padding:20px 0;text-align:center">Confidence</p>
+<p style="position:absolute;left:128px;top:720px;width:1664px;font-size:44px;font-weight:700">So the rating is now mostly… <b style="color:#2F5D9E">A</b> real talent, or <b style="color:#2F5D9E">B</b> confidence?</p>
+<p class="bld" data-step="2"  style="position:absolute;left:128px;top:810px;width:1664px;font-size:38px;font-weight:700;background:#E6F4EA;color:#14532D;border-radius:14px;padding:12px 24px">B. Real talent was taken out, so talent looks unimportant in the final model (B = .02, SE .03).</p>
+
+</section>
+</div><div class="slide" data-i="28"><section class="sl" id="selection" style="background:#FBFBF8;color:#1F2A37;font-family:'Public Sans', Arial, sans-serif;padding:100px 128px;display:flex;flex-direction:column;gap:20px">
+<h2 style="font-size:60px;font-weight:700;line-height:1.1">Who is missing from the data changes the line</h2>
+<div style="position:absolute;left:128px;top:190px;width:1664px;height:650px"><svg id="s28" viewBox="0 0 1664 650" width="1664" height="650"></svg><script>(function(){
+function R(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function G(r){var u=0,v=r();while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v)}
+var mean=function(a){return a.reduce(function(p,c){return p+c},0)/a.length},cen=function(a){var m=mean(a);return a.map(function(v){return v-m})},dot=function(a,b){return a.reduce(function(p,c,i){return p+c*b[i]},0)};
+function unit(a){a=cen(a);var s=Math.sqrt(dot(a,a)/a.length);return a.map(function(v){return v/s})}
+function perp(a,bs){a=cen(a);bs.forEach(function(b){var k=dot(a,b)/dot(b,b);a=a.map(function(v,i){return v-k*b[i]})});return unit(a)}
+function ols(x,y){var mx=mean(x),my=mean(y),n=0,d=0;x.forEach(function(v,i){n+=(v-mx)*(y[i]-my);d+=(v-mx)*(v-mx)});var b=n/d;return{a:my-b*mx,b:b}}
+function D(seed,N,sx,a,b,sy){var r=R(seed),g=function(){return Array.from({length:N},function(){return G(r)})},z=unit(g()),u=perp(g(),[z]),e=perp(g(),[z,u]),f=perp(g(),[z,u,e]),X=z.map(function(v){return 5+sx*v});return{X:X,Y:X.map(function(x,i){return a+b*x+sy*u[i]}),ey:e,ex:f}}
+var uid=0;
+function chart(ox,oy,w,h,c){
+ var l=64,bt=52,t=8,rr=8,pw=w-l-rr,ph=h-t-bt,id='k28_'+(++uid),x0=c.xd[0],x1=c.xd[1],y0=c.yd[0],y1=c.yd[1];
+ function X(v){return ox+l+(Math.max(x0,Math.min(x1,v))-x0)/(x1-x0)*pw}
+ function Y(v){return oy+t+ph-(Math.max(y0,Math.min(y1,v))-y0)/(y1-y0)*ph}
+ var s='<clipPath id="'+id+'"><rect x="'+(ox+l)+'" y="'+(oy+t)+'" width="'+pw+'" height="'+ph+'"/></clipPath>';
+ s+='<line x1="'+(ox+l)+'" x2="'+(ox+l)+'" y1="'+(oy+t)+'" y2="'+(oy+t+ph)+'" stroke="#5B6068" stroke-width="2"/><line x1="'+(ox+l)+'" x2="'+(ox+l+pw)+'" y1="'+(oy+t+ph)+'" y2="'+(oy+t+ph)+'" stroke="#5B6068" stroke-width="2"/><g clip-path="url(#'+id+')">';
+ (c.guides||[]).forEach(function(q){s+=q.x!==undefined?'<line x1="'+X(q.x)+'" x2="'+X(q.x)+'" y1="'+(oy+t)+'" y2="'+(oy+t+ph)+'" stroke="#7A808A" stroke-width="2.5" stroke-dasharray="8 8"/>':'<line x1="'+(ox+l)+'" x2="'+(ox+l+pw)+'" y1="'+Y(q.y)+'" y2="'+Y(q.y)+'" stroke="#7A808A" stroke-width="2.5" stroke-dasharray="8 8"/>'});
+ c.pts.forEach(function(p){if(p.k==1)s+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="'+(c.r||6)+'" fill="none" stroke="#9AA0A8" stroke-width="2"/>'});
+ (c.lines||[]).forEach(function(L){s+='<line x1="'+X(x0)+'" y1="'+Y(L.a+L.b*x0)+'" x2="'+X(x1)+'" y2="'+Y(L.a+L.b*x1)+'" stroke="'+L.c+'" stroke-width="'+(L.w||5)+'"'+(L.d?' stroke-dasharray="12 9"':'')+'/>'});
+ c.pts.forEach(function(p){if(p.k==0)s+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="'+(c.r||6)+'" fill="#3B6FB6" fill-opacity=".85"/>'});
+ s+='</g><text x="'+(ox+l+pw/2)+'" y="'+(oy+h-12)+'" font-size="24" text-anchor="middle" fill="#5B6068">'+(c.xl||'')+'</text><text transform="translate('+(ox+24)+' '+(oy+t+ph/2)+') rotate(-90)" font-size="24" text-anchor="middle" fill="#5B6068">'+(c.yl||'')+'</text>';
+ return s}
+var N=200,d=D(12,N,2,15,5,9),full=ols(d.X,d.Y),h='';
+function panel(ox,keep,title,lines,guides){
+ var pts=[],xs=[],ys=[];d.X.forEach(function(x,i){var k=keep(i)?0:1;pts.push({x:x,y:d.Y[i],k:k,r:5});if(k==0){xs.push(x);ys.push(d.Y[i])}});
+ var f=ols(xs,ys);
+ h+='<text x="'+(ox+4)+'" y="34" font-size="34" font-weight="700" fill="#1F2A37">'+title+'</text><text x="'+(ox+4)+'" y="72" font-size="28" fill="#1F2A37">n = '+xs.length+', slope = '+f.b.toFixed(1)+'</text>';
+ h+=chart(ox,86,520,360,{xd:[-1,11],yd:[0,80],r:5,pts:pts,guides:guides,xl:'Talent rating (X)',yl:'Career success (Y)',lines:[{a:full.a,b:full.b,c:'#6B7280',d:1,w:3.5},{a:f.a,b:f.b,c:'#C2410C',w:6}]});
+ lines.forEach(function(t,i){h+='<text x="'+(ox+4)+'" y="'+(488+i*34)+'" font-size="28" fill="#1F2A37">'+t+'</text>'});
+}
+panel(0,function(i){return true},'Everyone',['All musicians','(we could never see this)'],[]);
+panel(572,function(i){return d.X[i]>=5},'Rate talent 5 or higher',['Select on X: people who believe','in their talent join the study'],[{x:5}]);
+panel(1144,function(i){return d.Y[i]>=28&&d.Y[i]<=52},'Only middling success',['Select on Y: the very successful','and the strugglers are missing'],[{y:28},{y:52}]);
+h+='<circle cx="30" cy="600" r="9" fill="#3B6FB6"/><text x="48" y="608" font-size="26" fill="#1F2A37">Musicians we observe</text><circle cx="400" cy="600" r="8" fill="none" stroke="#9AA0A8" stroke-width="2"/><text x="418" y="608" font-size="26" fill="#1F2A37">Musicians missing from the data</text><line x1="800" x2="850" y1="600" y2="600" stroke="#C2410C" stroke-width="6"/><text x="862" y="608" font-size="26" fill="#1F2A37">Fitted line, observed musicians</text><line x1="1240" x2="1290" y1="600" y2="600" stroke="#6B7280" stroke-width="3.5" stroke-dasharray="12 9"/><text x="1302" y="608" font-size="26" fill="#1F2A37">True line (everyone)</text>';
+document.getElementById('s28').innerHTML=h;
+})();</script></div>
+<p style="position:absolute;left:128px;top:850px;width:1664px;font-size:38px;font-weight:700;color:#7A2E08">Missing the low and high Y musicians flattens the line (underestimate). Missing low X musicians does not.</p>
+
+</section>
+</div><div class="slide" data-i="29"><section class="sl" id="paper-sel" style="background:#FBFBF8;color:#1F2A37;font-family:'Public Sans', Arial, sans-serif;padding:100px 128px;display:flex;flex-direction:column;gap:24px">
+<h2 style="font-size:60px;font-weight:700;line-height:1.1">Who is missing from the paper’s sample?</h2>
+<div style="display:flex;gap:48px;align-items:stretch">
+<div style="width:900px;display:flex;flex-direction:column;gap:14px">
+<div style="background:#ECEAE3;border:3px dashed #9AA0A8;border-radius:14px;padding:22px 28px"><p style="font-size:36px;color:#4A5563"><b>Very successful</b><br>too busy to answer</p></div>
+<div style="background:#DCE8F7;border:3px solid #2F5D9E;border-radius:14px;padding:26px 28px"><p style="font-size:36px"><b>In the study</b><br>found through music organisations, a talent competition, a union, the Rock Academy</p></div>
+<div style="background:#ECEAE3;border:3px dashed #9AA0A8;border-radius:14px;padding:22px 28px"><p style="font-size:36px;color:#4A5563"><b>Gave up music</b><br>not in any organisation</p></div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:26px;justify-content:center">
+<p style="font-size:38px;color:#4A5563">Top to bottom = career success (Y)</p>
+<p style="font-size:46px;font-weight:700">Which selection is this?</p>
+<p style="font-size:42px"><b style="color:#2F5D9E">A</b>  On talent rating (X)</p>
+<p style="font-size:42px"><b style="color:#2F5D9E">B</b>  On success (Y)</p>
+<p style="font-size:42px"><b style="color:#2F5D9E">C</b>  Both</p>
+</div>
+</div>
+<p class="bld" data-step="1"  style="position:absolute;left:128px;top:770px;width:1664px;font-size:36px;background:#E6F4EA;border-radius:16px;padding:20px 30px;color:#14532D"><b>C. Both.</b> Success (Y): both ends missing, so a flatter line, an <b>under</b>estimate (closer to zero). Talent rating (X): people who believe in their talent join more, so a narrower range but the same slope.</p>
+
+</section>
+</div><div class="slide" data-i="30"><section class="sl" id="collider-intro" style="background:#FBFBF8;color:#1F2A37;font-family:'Public Sans', Arial, sans-serif;padding:90px 128px 150px;display:flex;flex-direction:column;gap:30px">
+<p style="font-size:28px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#7A1F1F">Collider bias</p>
+<h2 style="font-size:64px;font-weight:700;line-height:1.1">A false pattern made by who gets through</h2>
+<p style="font-size:38px;line-height:1.3;font-weight:600">A collider is something that is caused by <b style="color:#2F5D9E">two different things</b>. If we only look at cases where the collider has a certain value, the two causes can look linked even when they are not.</p>
+<svg aria-label="Good location and good food both lead to the restaurant staying open" viewBox="0 0 1600 300" width="1600" height="300" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#4A5563"/></marker></defs><rect x="0" y="20" width="440" height="100" rx="18" fill="#E8EEF8" stroke="#2F5D9E" stroke-width="3"/><text x="220" y="84" font-size="38" font-weight="700" text-anchor="middle" fill="#1F2A37">Good location</text><rect x="0" y="180" width="440" height="100" rx="18" fill="#E8EEF8" stroke="#2F5D9E" stroke-width="3"/><text x="220" y="244" font-size="38" font-weight="700" text-anchor="middle" fill="#1F2A37">Good food</text><line x1="450" y1="70" x2="1090" y2="140" stroke="#4A5563" stroke-width="6" marker-end="url(#ah)"/><line x1="450" y1="230" x2="1090" y2="160" stroke="#4A5563" stroke-width="6" marker-end="url(#ah)"/><rect x="1100" y="95" width="500" height="110" rx="18" fill="#FCE8DE" stroke="#C4400E" stroke-width="3"/><text x="1350" y="162" font-size="40" font-weight="700" text-anchor="middle" fill="#1F2A37">Stays open (collider)</text></svg>
+<div style="background:#F1EFE8;border-left:8px solid #1F6F6B;padding:22px 32px;font-size:34px;line-height:1.3"><b>Next slide:</b> in all restaurants, location and food are unrelated. Look only at the ones still open, and a link appears.</div>
+
+</section>
+</div><div class="slide" data-i="31"><section class="sl" id="collider-grid" style="background:#FBFBF8;color:#1F2A37;font-family:'Public Sans', Arial, sans-serif;padding:100px 128px;display:flex;flex-direction:column;gap:20px">
+<h2 style="font-size:60px;font-weight:700;line-height:1.1">Which restaurants stay open?</h2>
+<p style="font-size:38px;color:#4A5563">A restaurant stays open if it has a good location, or good food, or both.</p>
+<p style="position:absolute;left:420px;top:300px;width:620px;font-size:38px;font-weight:700;text-align:center;color:#2F5D9E">Good food</p>
+<p style="position:absolute;left:1100px;top:300px;width:620px;font-size:38px;font-weight:700;text-align:center;color:#2F5D9E">Bad food</p>
+<p style="position:absolute;left:128px;top:420px;width:270px;font-size:38px;font-weight:700;color:#2F5D9E">Good location</p>
+<p style="position:absolute;left:128px;top:630px;width:270px;font-size:38px;font-weight:700;color:#2F5D9E">Bad location</p>
+<div style="position:absolute;left:420px;top:350px;width:620px;height:190px;background:#FFFFFF;border:2px solid #E3E1DA;border-radius:16px"></div>
+<div style="position:absolute;left:1100px;top:350px;width:620px;height:190px;background:#FFFFFF;border:2px solid #E3E1DA;border-radius:16px"></div>
+<div style="position:absolute;left:420px;top:560px;width:620px;height:190px;background:#FFFFFF;border:2px solid #E3E1DA;border-radius:16px"></div>
+<div style="position:absolute;left:1100px;top:560px;width:620px;height:190px;background:#FFFFFF;border:2px solid #E3E1DA;border-radius:16px"></div>
+<p style="position:absolute;left:620px;top:380px;width:220px;font-size:110px;font-weight:700;text-align:center;color:#9AA0A8">?</p>
+<p style="position:absolute;left:1300px;top:380px;width:220px;font-size:110px;font-weight:700;text-align:center;color:#9AA0A8">?</p>
+<p style="position:absolute;left:620px;top:590px;width:220px;font-size:110px;font-weight:700;text-align:center;color:#9AA0A8">?</p>
+<p style="position:absolute;left:1300px;top:590px;width:220px;font-size:110px;font-weight:700;text-align:center;color:#9AA0A8">?</p>
+<p class="bld" data-step="1"  style="position:absolute;left:440px;top:375px;width:580px;font-size:46px;font-weight:700;text-align:center;background:#E6F4EA;color:#14532D;border-radius:12px;padding:46px 0">OPEN</p>
+<p class="bld" data-step="2"  style="position:absolute;left:1120px;top:375px;width:580px;font-size:46px;font-weight:700;text-align:center;background:#E6F4EA;color:#14532D;border-radius:12px;padding:46px 0">OPEN</p>
+<p class="bld" data-step="3"  style="position:absolute;left:440px;top:585px;width:580px;font-size:46px;font-weight:700;text-align:center;background:#E6F4EA;color:#14532D;border-radius:12px;padding:46px 0">OPEN</p>
+<p class="bld" data-step="4"  style="position:absolute;left:1120px;top:585px;width:580px;font-size:46px;font-weight:700;text-align:center;background:#FDECEC;color:#7F1D1D;border-radius:12px;padding:46px 0">CLOSED</p>
+<p class="bld" data-step="5"  style="position:absolute;left:128px;top:775px;width:1664px;font-size:40px;font-weight:700;background:#FBE9DD;color:#7A2E08;border-radius:16px;padding:18px 28px">Look only at OPEN restaurants: if the food is bad, the location must be good.</p>
+
+</section>
+</div><div class="slide" data-i="32"><section class="sl" id="collider" style="background:#FBFBF8;color:#1F2A37;font-family:'Public Sans', Arial, sans-serif;padding:100px 128px;display:flex;flex-direction:column;gap:20px">
+<h2 style="font-size:60px;font-weight:700;line-height:1.1">The same restaurants on a graph</h2>
+<div style="position:absolute;left:128px;top:190px;width:1664px;height:640px"><svg id="s32" viewBox="0 0 1664 640" width="1664" height="640"></svg><script>(function(){
+function R(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function G(r){var u=0,v=r();while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v)}
+var mean=function(a){return a.reduce(function(p,c){return p+c},0)/a.length},cen=function(a){var m=mean(a);return a.map(function(v){return v-m})},dot=function(a,b){return a.reduce(function(p,c,i){return p+c*b[i]},0)};
+function unit(a){a=cen(a);var s=Math.sqrt(dot(a,a)/a.length);return a.map(function(v){return v/s})}
+function perp(a,bs){a=cen(a);bs.forEach(function(b){var k=dot(a,b)/dot(b,b);a=a.map(function(v,i){return v-k*b[i]})});return unit(a)}
+function ols(x,y){var mx=mean(x),my=mean(y),n=0,d=0;x.forEach(function(v,i){n+=(v-mx)*(y[i]-my);d+=(v-mx)*(v-mx)});var b=n/d;return{a:my-b*mx,b:b}}
+function D(seed,N,sx,a,b,sy){var r=R(seed),g=function(){return Array.from({length:N},function(){return G(r)})},z=unit(g()),u=perp(g(),[z]),e=perp(g(),[z,u]),f=perp(g(),[z,u,e]),X=z.map(function(v){return 5+sx*v});return{X:X,Y:X.map(function(x,i){return a+b*x+sy*u[i]}),ey:e,ex:f}}
+var uid=0;
+function chart(ox,oy,w,h,c){
+ var l=64,bt=52,t=8,rr=8,pw=w-l-rr,ph=h-t-bt,id='k32_'+(++uid),x0=c.xd[0],x1=c.xd[1],y0=c.yd[0],y1=c.yd[1];
+ function X(v){return ox+l+(Math.max(x0,Math.min(x1,v))-x0)/(x1-x0)*pw}
+ function Y(v){return oy+t+ph-(Math.max(y0,Math.min(y1,v))-y0)/(y1-y0)*ph}
+ var s='<clipPath id="'+id+'"><rect x="'+(ox+l)+'" y="'+(oy+t)+'" width="'+pw+'" height="'+ph+'"/></clipPath>';
+ s+='<line x1="'+(ox+l)+'" x2="'+(ox+l)+'" y1="'+(oy+t)+'" y2="'+(oy+t+ph)+'" stroke="#5B6068" stroke-width="2"/><line x1="'+(ox+l)+'" x2="'+(ox+l+pw)+'" y1="'+(oy+t+ph)+'" y2="'+(oy+t+ph)+'" stroke="#5B6068" stroke-width="2"/><g clip-path="url(#'+id+')">';
+ c.pts.forEach(function(p){if(p.k==1)s+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="'+(c.r||6)+'" fill="none" stroke="#9AA0A8" stroke-width="2"/>'});
+ (c.lines||[]).forEach(function(L){s+='<line x1="'+X(x0)+'" y1="'+Y(L.a+L.b*x0)+'" x2="'+X(x1)+'" y2="'+Y(L.a+L.b*x1)+'" stroke="'+L.c+'" stroke-width="'+(L.w||5)+'"'+(L.d?' stroke-dasharray="12 9"':'')+'/>'});
+ c.pts.forEach(function(p){if(p.k==0)s+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="'+(c.r||6)+'" fill="#3B6FB6" fill-opacity=".85"/>'});
+ s+='</g><text x="'+(ox+l+pw/2)+'" y="'+(oy+h-12)+'" font-size="26" text-anchor="middle" fill="#5B6068">'+(c.xl||'')+'</text><text transform="translate('+(ox+24)+' '+(oy+t+ph/2)+') rotate(-90)" font-size="26" text-anchor="middle" fill="#5B6068">'+(c.yl||'')+'</text>';
+ return s}
+var N=120,d=D(21,N,1.5,5,0,1.5),h='';
+function panel(ox,keep,title,sub,thr){
+ var pts=[],xs=[],ys=[];d.X.forEach(function(x,i){var k=keep(i)?0:1;pts.push({x:x,y:d.Y[i],k:k,r:6});if(k==0){xs.push(x);ys.push(d.Y[i])}});
+ var f=ols(xs,ys),lines=[{a:f.a,b:f.b,c:'#C2410C',w:6}];if(thr)lines.unshift({a:10,b:-1,c:'#7A808A',d:1,w:3});
+ h+='<text x="4" y="0" font-size="1"></text><text x="'+(ox+4)+'" y="36" font-size="36" font-weight="700" fill="#1F2A37">'+title+'</text><text x="'+(ox+4)+'" y="76" font-size="30" fill="#1F2A37">n = '+xs.length+', slope = '+f.b.toFixed(1)+'</text>';
+ h+=chart(ox,90,800,420,{xd:[0,10],yd:[0,10],pts:pts,lines:lines,xl:'Location quality (X)',yl:'Food quality (Y)'});
+ h+='<text x="'+(ox+4)+'" y="548" font-size="30" fill="#1F2A37">'+sub+'</text>';
+}
+panel(0,function(i){return true},'All restaurants','No pattern: good food and good location are unrelated',false);
+panel(864,function(i){return d.X[i]+d.Y[i]>=10},'Only restaurants that are open','A pattern appears: worse food, better location',true);
+h+='<circle cx="30" cy="610" r="9" fill="#3B6FB6"/><text x="48" y="618" font-size="26" fill="#1F2A37">Open</text><circle cx="200" cy="610" r="8" fill="none" stroke="#9AA0A8" stroke-width="2"/><text x="218" y="618" font-size="26" fill="#1F2A37">Closed (missing from the data)</text><line x1="640" x2="690" y1="610" y2="610" stroke="#C2410C" stroke-width="6"/><text x="702" y="618" font-size="26" fill="#1F2A37">Fitted line, observed restaurants</text><line x1="1190" x2="1240" y1="610" y2="610" stroke="#7A808A" stroke-width="3" stroke-dasharray="12 9"/><text x="1252" y="618" font-size="26" fill="#1F2A37">Below this line = closed</text>';
+document.getElementById('s32').innerHTML=h;
+})();</script></div>
+<p style="position:absolute;left:128px;top:850px;width:1664px;font-size:40px;font-weight:700;color:#7A2E08">Being open depends on BOTH food and location. Look only at open restaurants and they look linked.</p>
+
+</section>
+</div><div class="slide" data-i="33"><section class="sl" id="football" style="background:#FBFBF8;color:#1F2A37;font-family:'Public Sans', Arial, sans-serif;padding:120px 128px;display:flex;flex-direction:column;gap:20px">
+<h2 style="font-size:60px;font-weight:700;line-height:1.1">Your turn: who does the football club pick?</h2>
+<p style="font-size:38px;color:#4A5563">The club picks a player if they are tall, or a great scorer, or both.</p>
+<p style="position:absolute;left:400px;top:360px;width:640px;font-size:32px;font-weight:700;text-align:center;color:#2F5D9E">Great scorer</p>
+<p style="position:absolute;left:1090px;top:360px;width:640px;font-size:32px;font-weight:700;text-align:center;color:#2F5D9E">Poor scorer</p>
+<p style="position:absolute;left:128px;top:470px;width:250px;font-size:40px;font-weight:700">Tall</p>
+<p style="position:absolute;left:128px;top:660px;width:250px;font-size:40px;font-weight:700">Short</p>
+<div style="position:absolute;left:400px;top:410px;width:640px;height:170px;background:#FFFFFF;border:2px solid #E3E1DA;border-radius:16px"></div>
+<div style="position:absolute;left:1090px;top:410px;width:640px;height:170px;background:#FFFFFF;border:2px solid #E3E1DA;border-radius:16px"></div>
+<div style="position:absolute;left:400px;top:600px;width:640px;height:170px;background:#FFFFFF;border:2px solid #E3E1DA;border-radius:16px"></div>
+<div style="position:absolute;left:1090px;top:600px;width:640px;height:170px;background:#FFFFFF;border:2px solid #E3E1DA;border-radius:16px"></div>
+<p style="position:absolute;left:640px;top:440px;width:160px;font-size:96px;font-weight:700;text-align:center;color:#9AA0A8">?</p>
+<p style="position:absolute;left:1330px;top:440px;width:160px;font-size:96px;font-weight:700;text-align:center;color:#9AA0A8">?</p>
+<p style="position:absolute;left:640px;top:630px;width:160px;font-size:96px;font-weight:700;text-align:center;color:#9AA0A8">?</p>
+<p style="position:absolute;left:1330px;top:630px;width:160px;font-size:96px;font-weight:700;text-align:center;color:#9AA0A8">?</p>
+<p class="bld" data-step="1"  style="position:absolute;left:420px;top:432px;width:600px;font-size:38px;font-weight:700;text-align:center;background:#E6F4EA;color:#14532D;border-radius:12px;padding:38px 0">Picked (both reasons)</p>
+<p class="bld" data-step="2"  style="position:absolute;left:1110px;top:432px;width:600px;font-size:38px;font-weight:700;text-align:center;background:#E6F4EA;color:#14532D;border-radius:12px;padding:38px 0">Picked (tall)</p>
+<p class="bld" data-step="3"  style="position:absolute;left:420px;top:622px;width:600px;font-size:38px;font-weight:700;text-align:center;background:#E6F4EA;color:#14532D;border-radius:12px;padding:38px 0">Picked (scorer)</p>
+<p class="bld" data-step="4"  style="position:absolute;left:1110px;top:622px;width:600px;font-size:38px;font-weight:700;text-align:center;background:#FDECEC;color:#7F1D1D;border-radius:12px;padding:38px 0">Not picked</p>
+<p class="bld" data-step="5"  style="position:absolute;left:128px;top:800px;width:1664px;font-size:34px;font-weight:600;background:#FBE9DD;color:#7A2E08;border-radius:16px;padding:20px 28px">Look only at picked players: every short one is a great scorer, the tall ones are mixed. So height seems to go with <b>worse</b> scoring, only because of how they were picked.</p>
+
+</section>
+</div><div class="slide" data-i="34"><section class="sl" id="recap" style="background:#1F2A37;color:#F3F1EA;font-family:'Public Sans', Arial, sans-serif;padding:120px 128px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-size:72px;font-weight:700;line-height:1.1">Everything on one page</h2>
+<div style="display:flex;flex-direction:column;gap:22px">
+<div style="border:2px solid #4B5A6E;border-radius:16px;padding:26px 36px">
+<p style="font-size:34px"><b style="color:#9DBFEA">Operationalising:</b> concept (the idea) versus measure (what we record).</p>
+</div>
+<div style="border:2px solid #4B5A6E;border-radius:16px;padding:26px 36px">
+<p style="font-size:34px"><b style="color:#9DBFEA">Direction words:</b> flatter line = weaker = UNDER = closer to zero. Steeper = stronger = OVER = further from zero.</p>
+</div>
+<div style="border:2px solid #4B5A6E;border-radius:16px;padding:26px 36px">
+<p style="font-size:34px"><b style="color:#9DBFEA">Random error:</b> in X (talent rating) the line gets flatter. In Y (success) it just gets messier.</p>
+</div>
+<div style="border:2px solid #4B5A6E;border-radius:16px;padding:26px 36px">
+<p style="font-size:34px"><b style="color:#9DBFEA">Selection:</b> on X, less range. On Y, a flatter line. Ask who is missing and why.</p>
+</div>
+<div style="border:2px solid #4B5A6E;border-radius:16px;padding:26px 36px">
+<p style="font-size:34px"><b style="color:#9DBFEA">Collider:</b> selecting on a shared result creates a false link.</p>
+</div>
+</div>
+
+</section>
+</div><div class="slide" data-i="36"><section class="sl" id="takeaways" style="background:#FBFBF8;color:#1F2A37;font-family:'Public Sans', Arial, sans-serif;padding:100px 128px 160px;display:flex;flex-direction:column;gap:28px">
+<p style="font-size:28px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#7A1F1F">Wrap up</p><h2 style="font-size:72px;font-weight:700;line-height:1.1;color:#1F2A37">Four things to take away</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1"><div style="display:flex;gap:24px;background:#FFFFFF;border:2px solid #E3E1DA;border-radius:22px;padding:34px"><div style="width:72px;height:72px;border-radius:36px;background:#1F6F6B;color:#FFFFFF;font-size:40px;font-weight:700;display:flex;align-items:center;justify-content:center">1</div><div style="display:flex;flex-direction:column;gap:12px;flex:1"><h3 style="font-size:36px;font-weight:700;line-height:1.2">Measures are not the idea.</h3><p style="font-size:30px;color:#4A5563;line-height:1.35">Operationalising turns an idea into something we can record. Ask how close the measure is to the idea.</p></div></div><div style="display:flex;gap:24px;background:#FFFFFF;border:2px solid #E3E1DA;border-radius:22px;padding:34px"><div style="width:72px;height:72px;border-radius:36px;background:#1F6F6B;color:#FFFFFF;font-size:40px;font-weight:700;display:flex;align-items:center;justify-content:center">2</div><div style="display:flex;flex-direction:column;gap:12px;flex:1"><h3 style="font-size:36px;font-weight:700;line-height:1.2">Random error in X flattens the line.</h3><p style="font-size:30px;color:#4A5563;line-height:1.35">Error in the talent rating gives a flatter line: UNDERestimate. Error in success only adds scatter. Systematic error: reason out the direction.</p></div></div><div style="display:flex;gap:24px;background:#FFFFFF;border:2px solid #E3E1DA;border-radius:22px;padding:34px"><div style="width:72px;height:72px;border-radius:36px;background:#1F6F6B;color:#FFFFFF;font-size:40px;font-weight:700;display:flex;align-items:center;justify-content:center">3</div><div style="display:flex;flex-direction:column;gap:12px;flex:1"><h3 style="font-size:36px;font-weight:700;line-height:1.2">Selection: ask who is missing and why.</h3><p style="font-size:30px;color:#4A5563;line-height:1.35">Selecting on Y flattens the line. Selecting on X narrows the range. Selecting on a shared result can create a false link.</p></div></div><div style="display:flex;gap:24px;background:#FFFFFF;border:2px solid #E3E1DA;border-radius:22px;padding:34px"><div style="width:72px;height:72px;border-radius:36px;background:#1F6F6B;color:#FFFFFF;font-size:40px;font-weight:700;display:flex;align-items:center;justify-content:center">4</div><div style="display:flex;flex-direction:column;gap:12px;flex:1"><h3 style="font-size:36px;font-weight:700;line-height:1.2">Colliders: a shared result.</h3><p style="font-size:30px;color:#4A5563;line-height:1.35">Selecting on it, or controlling for it, can make two unrelated things look linked.</p></div></div></div><p style="position:absolute;left:128px;bottom:64px;font-size:24px;color:#4A5563">POLS0007 · Week 4 · Wrap up</p>
+
+</section>
+</div></div></div>
+<div id="bar"><div id="prog"></div></div><div id="hud"></div><div id="notes"></div>
+<div id="help"><div><b>Presenter keys</b><br><kbd>→</kbd> <kbd>Space</kbd> next click or slide<br><kbd>←</kbd> back<br><kbd>N</kbd> speaker notes<br><kbd>F</kbd> full screen<br><kbd>Home</kbd> / <kbd>End</kbd> first / last<br>Click right side = next, left edge = back<br>Link to a slide: add #12 to the address<br><kbd>?</kbd> close this</div></div>
+<script>
+window.__raf=function(f,id){var e=document.getElementById(id);if(e&&e.getBoundingClientRect().width>0)requestAnimationFrame(f);else setTimeout(function(){__raf(f,id)},200)};
+var slides=[].slice.call(document.querySelectorAll('.slide')),cur=0,step=0,cv=document.getElementById('canvas');
+function maxStep(s){var m=0;[].forEach.call(s.querySelectorAll('.bld'),function(e){m=Math.max(m,+e.dataset.step)});return m}
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);cv.style.transform='scale('+k+')';cv.style.left=((innerWidth-1920*k)/2)+'px';cv.style.top=((innerHeight-1080*k)/2)+'px'}
+function render(){slides.forEach(function(s,i){s.classList.toggle('on',i==cur)});var s=slides[cur];[].forEach.call(s.querySelectorAll('.bld'),function(e){e.classList.toggle('shown',+e.dataset.step<=step)});
+ document.getElementById('prog').style.width=((cur+1)/slides.length*100)+'%';document.getElementById('hud').textContent=(cur+1)+' / '+slides.length;
+ try{history.replaceState(null,'','#'+(cur+1))}catch(e){}}
+function next(){if(step<maxStep(slides[cur]))step++;else if(cur<slides.length-1){cur++;step=0}render()}
+function prev(){if(step>0)step--;else if(cur>0){cur--;step=maxStep(slides[cur])}render()}
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));step=0;render()}
+var hudT;function hud(){document.body.classList.add('hud');clearTimeout(hudT);hudT=setTimeout(function(){document.body.classList.remove('hud')},1800)}
+addEventListener('keydown',function(e){var k=e.key;
+ if(k=='ArrowRight'||k=='ArrowDown'||k==' '||k=='PageDown'||k=='Enter'){e.preventDefault();next()}
+ else if(k=='ArrowLeft'||k=='ArrowUp'||k=='PageUp'||k=='Backspace'){e.preventDefault();prev()}
+ else if(k=='Home')go(0);else if(k=='End')go(slides.length-1);
+ 
+ else if(k=='f'||k=='F'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+ else if(k=='?'||k=='h'||k=='H')document.body.classList.toggle('showhelp');
+ else if(k=='Escape')document.body.classList.remove('showhelp');
+ hud()});
+document.getElementById('stage').addEventListener('click',function(e){var x=e.clientX/innerWidth;if(x<0.18)prev();else next();hud()});
+var tx=null;addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',function(e){if(tx==null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50){dx<0?next():prev()}tx=null});
+addEventListener('resize',fit);
+var h=parseInt((location.hash||'').slice(1));if(h>0)cur=Math.min(slides.length-1,h-1);
+fit();render();setTimeout(fit,200);
+</script></body></html>
