@@ -7,3 +7,4 @@
 - `w8-fb524c/`: Week 8 seminar slides (natural experiments and RDD; presenter deck with floating timer, animated visuals, no clicks needed)
 - `w9-3e7a5c/`: Week 9 seminar walkthrough (research ethics; the Trivedi et al. hens paper). Self-paced: key words, clipped paper excerpts, quick checks, answer starters, reveal-the-model-answer with mark ticks, and quiz-style practice questions. Runs fully in the browser; progress is saved on the device only.
 - `w9-slides-c41e8a/`: Week 9 seminar slides (welcome with QR code to the walkthrough, three key-word slides, a late-arrivals QR slide, quiz rules, 6-minute timer; same presenter engine as Week 8)
+- `clobbies-7f3a9e/`: CEPEO Christmas party awards (The Clobbies): 18 award reveals, each followed by a cut-up "also nominated for" slide. Click, space or arrow keys to advance; F for fullscreen. Unlisted page (noindex).
