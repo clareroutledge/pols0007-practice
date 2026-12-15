@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>POLS0007 Wrapped (all groups)</title>
+<style>html,body{margin:0;height:100%;background:#0b0d14;color:#fff;font-family:system-ui,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center}
+video{width:100%;max-height:calc(100vh - 60px);background:#000;outline:none}
+p{margin:0;padding:14px;font-size:15px;color:#9aa0b4}</style></head><body>
+<video id="v" src="../wrapped.mp4" controls autoplay playsinline preload="auto"></video>
+<p>Space: play or pause · Left and right arrows: back or forward 5 seconds · F: full screen</p>
+<script>const v=document.getElementById('v');
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'){v.currentTime=Math.min(v.duration||1e9,v.currentTime+5);e.preventDefault()}
+else if(e.key==='ArrowLeft'){v.currentTime=Math.max(0,v.currentTime-5);e.preventDefault()}
+else if(e.key===' '){v.paused?v.play():v.pause();e.preventDefault()}
+else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():v.requestFullscreen()}});
+v.play().catch(()=>{});</script></body></html>
